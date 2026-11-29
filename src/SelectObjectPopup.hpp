@@ -4,8 +4,6 @@
 
 #include <Geode/ui/Button.hpp>
 
-class ProScrollLayer;
-
 class SelectObjectPopup : public Popup {
 
 private:
@@ -26,7 +24,7 @@ private:
 
     bool init() override;
 
-    void addTabToggle(ProScrollLayer*, ZStringView);
+    void addTabToggle(ScrollLayer*, ZStringView);
     void loadPage(int);
     void updateDots();
 

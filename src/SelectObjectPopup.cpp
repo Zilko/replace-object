@@ -1,5 +1,4 @@
 #include "SelectObjectPopup.hpp"
-#include "ProScrollLayer.hpp"
 
 SelectObjectPopup::SelectObjectPopup(const std::unordered_map<int, std::vector<int>>& tabObjects, Function<void(int)> onSelect)
     : m_tabObjects(tabObjects), m_onSelect(std::move(onSelect)) {}
@@ -56,7 +55,8 @@ bool SelectObjectPopup::init() {
 
     m_mainLayer->addChild(btn);
 
-    auto scroll = ProScrollLayer::create({56, 135}, true, true);
+    auto scroll = ScrollLayer::create({56, 135}, true, true);
+    scroll->setAnchorPoint({0.5f, 0.5f});
     scroll->ignoreAnchorPointForPosition(false);
     scroll->setPosition({42, 90});
     scroll->m_contentLayer->setLayout(
@@ -93,7 +93,7 @@ bool SelectObjectPopup::init() {
     return true;
 }
 
-void SelectObjectPopup::addTabToggle(ProScrollLayer* scroll, ZStringView frame) {
+void SelectObjectPopup::addTabToggle(ScrollLayer* scroll, ZStringView frame) {
     auto sprite = CCSprite::createWithSpriteFrameName(frame.c_str());
     auto scaleX = 16.5f / sprite->getContentWidth();
     auto scaleY = 16.5f / sprite->getContentHeight();

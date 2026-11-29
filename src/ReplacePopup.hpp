@@ -5,8 +5,6 @@
 
 #include <Geode/ui/Button.hpp>
 
-class ProScrollLayer;
-
 class ReplacePopup : public Popup {
 
 private:

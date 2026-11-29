@@ -1,5 +1,4 @@
 #include "AddObjectPopup.hpp"
-#include "ProScrollLayer.hpp"
 
 #include <Geode/ui/Button.hpp>
 
@@ -23,7 +22,9 @@ bool AddObjectPopup::init(const std::vector<int>& objects, const std::vector<int
 
     this->setTitle("Add Object");
 
-    auto scroll = ProScrollLayer::create({178, 182}, true, true);
+    auto scroll = ScrollLayer::create({178, 182}, true, true);
+    scroll->setAnchorPoint({0.5f, 0.5f});
+    scroll->ignoreAnchorPointForPosition(false);
     scroll->m_contentLayer->setLayout(
         AxisLayout::create()
             ->setGrowCrossAxis(true)
