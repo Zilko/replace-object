@@ -57,6 +57,7 @@ bool SelectObjectPopup::init() {
 
     auto scroll = ScrollLayer::create({56, 135}, true, true);
     scroll->setAnchorPoint({0.5f, 0.5f});
+    scroll->setStealingTouches(true);
     scroll->ignoreAnchorPointForPosition(false);
     scroll->setPosition({42, 90});
     scroll->m_contentLayer->setLayout(
